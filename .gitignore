@@ -1,0 +1,19 @@
+# dependencies & render output
+node_modules/
+out/
+frames/
+.qa-snaps/
+
+# audio & video besar / berlisensi — jangan dicommit
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.aac
+*.ogg
+*.flac
+
+# misc
+.DS_Store
+*.log
