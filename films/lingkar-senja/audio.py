@@ -46,7 +46,7 @@ for t in [3.1,12.0,22.9]: add(t,whoosh,.45,.16)   # only big camera moves
 # music ducks just before title reveal; silence before punchline (kept from v1)
 for i in range(int(23.0*SR),int(23.65*SR)): buf[i]*=0.35
 for i in range(int(28.25*SR),int(28.85*SR)): buf[i]*=0.10
-buf=[math.tanh(v*1.6)*.72 for v in buf]  # soft-clip peaks so loudnorm can reach -14 LUFS
+buf=[math.tanh(v*2.4)*.62 for v in buf]  # soft-clip peaks so loudnorm can reach -14 LUFS
 peak=max(abs(v) for v in buf) or 1
 with wave.open('out/mix.wav','wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
