@@ -12,7 +12,7 @@ import json,sys
 m=json.JSONDecoder().raw_decode(sys.stdin.read())[0]
 print("MI=%s; MTP=%s; MLRA=%s; MT=%s; OFF=%s"%(m["input_i"],m["input_tp"],m["input_lra"],m["input_thresh"],m["target_offset"]))')"
 ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -c:v copy -c:a aac -b:a 160k \
-  -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MT:offset=$OFF:linear=true,alimiter=limit=0.82:level=false" \
+  -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MT:offset=$OFF:linear=true,aresample=48000,alimiter=limit=0.75:level=false" \
   -shortest out/lingkar-senja.mp4
 ffmpeg -y -v error -i out/lingkar-senja.mp4 -vf "fps=1/2,scale=320:180,tile=4x4" -frames:v 1 out/contact.jpg
 # 6 key frames for Riko/Kire visual critique: opening, polaroid trio, busiest chat,
