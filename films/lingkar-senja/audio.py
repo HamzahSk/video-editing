@@ -25,6 +25,7 @@ for t in [0.4,4.8,5.5,6.2,7.2,9.6,10.4,11.2,15,15.8,16.6,22,24.6,25.3,28.7]:
     add(t,pluck(880),.3,.18)                     # pop/ding on visual hits
 for t in [4.0,9.0,14.0,19.0,24.0,28.0]:
     add(t,whoosh,.45,.20)                        # camera whips
+for i in range(int(28.1*SR),int(28.65*SR)): buf[i]*=0.12  # silence before punchline
 peak=max(abs(v) for v in buf) or 1
 with wave.open('out/mix.wav','wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
