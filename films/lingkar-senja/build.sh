@@ -9,7 +9,7 @@ python3 audio.py
 MEAS=$(ffmpeg -i out/mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,$p')
 eval "$(printf '%s' "$MEAS" | python3 -c '
 import json,sys
-m=json.load(sys.stdin)
+m=json.JSONDecoder().raw_decode(sys.stdin.read())[0]
 print("MI=%s; MTP=%s; MLRA=%s; MT=%s; OFF=%s"%(m["input_i"],m["input_tp"],m["input_lra"],m["input_thresh"],m["target_offset"]))')"
 ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -c:v copy -c:a aac -b:a 160k \
   -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MT:offset=$OFF:linear=true,alimiter=limit=0.84" \
