@@ -1,0 +1,27 @@
+name: lingkar-senja-render
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/lingkar-senja]
+    paths: ['films/lingkar-senja/**', '.github/workflows/lingkar-senja-render.yml']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm, cache-dependency-path: films/lingkar-senja/package.json}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ hashFiles('films/lingkar-senja/package.json') }}
+      - name: Render test 12 fps
+        working-directory: films/lingkar-senja
+        env: {FPS: '12'}
+        run: sh build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lingkar-senja-test12
+          path: |
+            films/lingkar-senja/out/lingkar-senja.mp4
+            films/lingkar-senja/out/contact.jpg
