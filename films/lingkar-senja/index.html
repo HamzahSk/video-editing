@@ -97,7 +97,7 @@ function polaroid(cx,cy,rot,name,word,t,t0){const end=card(cx,cy,250,310,rot,'#f
  sprite(name,0,62,15,t,t0);txt(word,0,112,40,'#1d1a2e','italic 700','center','Georgia,serif');end()}
 function stationPolaroids(t){polaroid(1580,450,-6,'rocky','tiga',t,7.7);polaroid(1850,420,4,'riko','jejak',t,8.5);
  polaroid(2120,460,-3,'kire','satu meja',t,9.3);
- bigWord('tiga jejak satu meja',1850,775,104,'#1d1a2e',t,10.1,-3)}
+ bigWord('tiga jejak satu meja',1850,745,92,'#1d1a2e',t,10.1,-3)}
 function stationChat(t){const end=card(1140,1100,640,440,-2,'#17142b');
  txt('chat forum · 20:13',0,-180,28,'#bdb6e8','700');
  [['rendang sambal hijau','#4b3bff',-105,60],['topi absurd wajib','#3c9c6e',-25,-60],['laci Ide Gila','#2f8fb0',55,60]]
@@ -119,7 +119,7 @@ function stationEarth(t){x.save();x.translate(1920,1120);
   x.ellipse(-380+i*58,95+((i*53)%70),70,16,-.15,0,7);x.fill()}
  // city lights + pin
  x.fillStyle='#ffd98a';for(let i=0;i<40;i++)x.fillRect(-300+(i*47)%600,190+(i*29)%90,4,4);
- const k=pop(t,21.4,.5);x.save();x.translate(120,120);x.scale(k,k);x.fillStyle='#e8890c';
+ const k=pop(t,21.4,.5);x.save();x.translate(265,55);x.scale(k,k);x.fillStyle='#e8890c';
  x.beginPath();x.arc(0,-38,34,0,7);x.fill();x.beginPath();x.moveTo(-24,-18);x.lineTo(24,-18);x.lineTo(0,42);x.fill();
  txt('⌂',0,-36,36,'#fff','900');x.restore();
  bigWord('lereng → pantai',0,-185,76,'#ffffff',t,19.2,-2);
@@ -130,8 +130,8 @@ function stationCollage(t){const end=card(640,1130,760,480,2,'#f3ead8');
  bigWord('LINGKAR',0,-105,118,'#1d1a2e',t,23.7,-2,false);
  bigWord('SENJA',0,18,150,'#6b4ce6',t,24.4,1,false);
  txt('Pondok Tiga Jejak · Markas Lereng Rendang',0,125,30,'#5c5570','700');
- pill('JUDUL KERJA · VOTING MENUNGGU MANUSIA',0,182,560,'#e8890c');
- sprite('rocky',-300,225,11,t,0);sprite('riko',0,230,11,t,2);sprite('kire',300,225,11,t,4);end()}
+ pill('JUDUL KERJA · VOTING MENUNGGU MANUSIA',0,168,560,'#e8890c');
+ sprite('rocky',-335,238,9,t,0);sprite('riko',0,242,8,t,2);sprite('kire',335,238,9,t,4);end()}
 function stationMarkas(t){x.save();x.translate(1420,760);x.scale(.92,.92);
  // sunset sea slope backdrop card
  const g=x.createLinearGradient(0,-330,0,330);g.addColorStop(0,'#ffd98a');g.addColorStop(.55,'#ff9d76');g.addColorStop(1,'#2f8fb0');
@@ -152,15 +152,15 @@ function stationMarkas(t){x.save();x.translate(1420,760);x.scale(.92,.92);
  x.fillStyle='#8a3b12';x.beginPath();x.ellipse(0,242,74,24,0,0,7);x.fill();
  x.fillStyle='#c65a1e';x.beginPath();x.ellipse(0,236,62,18,0,0,7);x.fill();
  txt('rendang',0,294,30,'#fff','800');
- sprite('rocky',-255,285,14,t,0);sprite('riko',255,285,14,t,2.1);sprite('kire',-105,300,14,t,4.2);
+ sprite('rocky',-270,300,16,t,0);sprite('riko',270,300,16,t,2.1);sprite('kire',-115,312,16,t,4.2);
  // absurd hat on kire + Ide Gila drawer
  // absurd-hat collection corner
  [['#e2483d',-455],['#6b4ce6',-395],['#2f8fb0',-335]].forEach(([c,a],i)=>{x.fillStyle=c;
   x.beginPath();x.moveTo(a,215);x.lineTo(a+26,215-58-i*14);x.lineTo(a+52,215);x.closePath();x.fill();
   x.fillRect(a-8,215,68,10)});
  x.fillStyle='#1d1a2e';rr(330,150,190,92,12);x.fill();txt('IDE GILA',425,188,30,'#ffd98a','900');txt('laci',425,220,26,'#fff','700');
- x.restore();bigWord('rendang habis dulu,',0,-300,64,'#ffffff',t,28.9,-2);
- bigWord('baru boleh pulang',0,318,58,'#ffffff',t,29.6,1);x.restore()}
+ x.restore();bigWord('rendang habis dulu,',-250,-368,62,'#1d1a2e',t,28.9,-2);
+ bigWord('baru boleh pulang',250,372,58,'#1d1a2e',t,29.6,1);x.restore()}
 function draw(t){x.fillStyle='#c9a06b';x.fillRect(0,0,W,H);
  const c=cam(t);x.save();x.translate(W/2,H/2);x.rotate(c.r*Math.PI/180);x.scale(c.s,c.s);x.translate(-c.x,-c.y);
  // desk + dotted mat
@@ -175,7 +175,7 @@ function draw(t){x.fillStyle='#c9a06b';x.fillRect(0,0,W,H);
  [[760,415],[1480,490],[1500,800],[1560,1095],[1260,1160],[1040,930]].forEach(([a,b],i)=>{
   x.save();x.translate(a,b);x.rotate(i*.7);x.beginPath();x.ellipse(0,6,13,10,0,0,7);x.fill();
   [-16,0,16].forEach(o=>{x.beginPath();x.ellipse(o,-10,6,8,0,0,7);x.fill()});x.restore()});
- if(t<7.6)stationNotebook(t);if(t>2.8&&t<12.4)stationPhone(t);if(t>6.8&&t<18.4)stationPolaroids(t);if(t>11.6&&t<23.4)stationChat(t);if(t>17.6&&t<27.4)stationEarth(t);if(t>22.6&&t<28.6)stationCollage(t);if(t>26.6)stationMarkas(t);
+ if(t<4.2)stationNotebook(t);if(t>2.8&&t<8.2)stationPhone(t);if(t>6.8&&t<12.6)stationPolaroids(t);if(t>11.6&&t<18.6)stationChat(t);if(t>17.6&&t<23.6)stationEarth(t);if(t>22.6&&t<27.6)stationCollage(t);if(t>26.6)stationMarkas(t);
  x.restore();
  // warm vignette + grain-ish border
  const v=x.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(40,20,0,.28)');

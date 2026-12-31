@@ -17,7 +17,7 @@ ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -c:v copy -c:a aac -b:a 160k
 ffmpeg -y -v error -i out/lingkar-senja.mp4 -vf "fps=1/2,scale=320:180,tile=4x4" -frames:v 1 out/contact.jpg
 # 6 key frames for Riko/Kire visual critique: opening, polaroid trio, busiest chat,
 # journey, title collage result, closing markas; plus thumbnail strip underneath
-for spec in "1.6 f1" "10.6 f2" "16.0 f3" "20.8 f4" "25.6 f5" "30.8 f6"; do
+for spec in "2.4 f1" "10.6 f2" "17.2 f3" "20.8 f4" "25.6 f5" "30.8 f6"; do
   set -- $spec
   ffmpeg -y -v error -ss $1 -i out/lingkar-senja.mp4 -frames:v 1 -vf scale=640:360 out/$2.jpg
   ffmpeg -y -v error -ss $1 -i out/lingkar-senja.mp4 -frames:v 1 -vf scale=160:90 out/$2t.jpg
