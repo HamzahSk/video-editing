@@ -44,8 +44,8 @@ jobs:
           git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git "$HOME/lemo-opuscar"
           cd "$HOME/lemo-opuscar"
           npm ci --no-audit --no-fund
-          npx playwright install chromium
-          sudo npx playwright install-deps chromium
+          node node_modules/playwright-core/cli.js install chromium-headless-shell
+          sudo node node_modules/playwright-core/cli.js install-deps chromium-headless-shell
 
       - name: Render keyframe stills & check reading time
         env:
