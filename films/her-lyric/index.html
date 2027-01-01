@@ -1,0 +1,331 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#E9DCC4}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F3E9D7;font-family:Archivo,sans-serif}
+  .scene{position:absolute;inset:0;overflow:hidden;will-change:transform,clip-path,opacity}
+  .grain{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(#00000010 1.5px,transparent 1.6px);background-size:26px 26px;pointer-events:none}
+  .hero{font-weight:900;text-transform:uppercase;color:#1D2A3A;line-height:.95;letter-spacing:-2px}
+  .script{font-family:Caveat,cursive;color:#C22E3E;font-weight:700}
+  .serif{font-family:'Playfair Display',serif;font-style:italic;color:#1D2A3A}
+  .word{display:inline-block;will-change:transform,opacity}
+  .shadow{filter:drop-shadow(0 18px 22px rgba(29,42,58,.22))}
+  /* S0 desk */
+  #s0{background:linear-gradient(160deg,#F6EDDA,#EBDCC0)}
+  #polaroid{position:absolute;left:215px;top:500px;width:650px;height:820px;background:#FFFDF6;padding:36px 36px 130px;transform:rotate(-4deg);box-shadow:0 34px 60px rgba(29,42,58,.25)}
+  #polPhoto{width:100%;height:100%;background:linear-gradient(180deg,#D8D2C6,#B9B2A4);position:relative;overflow:hidden}
+  #polColor{position:absolute;inset:0;background:linear-gradient(180deg,#F7C8D3 0%,#F3E3B3 45%,#8FBF7A 100%);opacity:0}
+  #polCaption{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:54px}
+  #route{position:absolute;left:60px;top:1330px}
+  #pin{position:absolute;left:118px;top:1298px;font-size:64px}
+  #dryFlower{position:absolute;right:96px;top:300px}
+  #introText{position:absolute;left:0;right:0;top:1520px;text-align:center;font-size:76px}
+  #herDrop{position:absolute;left:0;right:0;top:700px;text-align:center;font-size:420px;line-height:1;text-shadow:6px 6px 0 #7E1B28;opacity:0}
+  /* S1 flower field */
+  #s1{background:linear-gradient(180deg,#F9D9DE 0%,#F6E7BC 42%,#A8CE8E 78%,#7FB069 100%)}
+  #s1text{position:absolute;left:70px;right:70px;top:250px;text-align:center}
+  #s1text .hero{font-size:150px}
+  #mess{font-size:210px;color:#C22E3E}
+  #heartBroken{position:absolute;left:290px;top:980px}
+  /* S2 scribble */
+  #s2{background:linear-gradient(165deg,#F3E9D7,#E7D9BE)}
+  #s2text{position:absolute;left:80px;right:80px;top:470px;text-align:center}
+  #s2 .serif{font-size:72px;line-height:1.25}
+  #stressed{font-size:168px;margin-top:70px}
+  #circleSense{position:absolute;left:300px;top:455px}
+  .qmark{position:absolute;font-weight:900;color:#9A938A}
+  /* S3 wall */
+  #s3{background:linear-gradient(180deg,#F2D492,#EFC27E 55%,#DFAF5E)}
+  #wall{position:absolute;left:90px;top:330px;width:900px;height:1050px;background:repeating-linear-gradient(0deg,#EFE3CC 0 118px,#DFCFAE 118px 124px),#EFE3CC;box-shadow:0 30px 55px rgba(29,42,58,.22)}
+  #crackGlow{position:absolute;left:90px;top:330px;width:900px;height:1050px;background:radial-gradient(ellipse 340px 620px at 50% 52%,#FFE9A8 0%,#F5C65B 45%,transparent 72%);opacity:0}
+  #s3text{position:absolute;left:0;right:0;top:1420px;text-align:center}
+  #s3text .serif{font-size:74px}
+  #her2{font-size:260px;line-height:.9;text-shadow:5px 5px 0 #7E1B28}
+  /* S4 pool */
+  #s4{background:linear-gradient(180deg,#22344A,#16263A 70%)}
+  #s4text{position:absolute;left:60px;right:60px;top:230px;text-align:center}
+  #s4text .hero{color:#F3E9D7;font-size:158px}
+  #closeWord{color:#E8A7B8}
+  #pool{position:absolute;left:190px;top:880px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#7FC4C9 0%,#3E7FA6 42%,#1D4E6B 78%,#14344E 100%);box-shadow:0 0 0 16px #F3E9D7,0 34px 60px rgba(0,0,0,.4)}
+  .ripple{position:absolute;left:50%;top:50%;border:6px solid rgba(255,255,255,.75);border-radius:50%;transform:translate(-50%,-50%)}
+  #iris{position:absolute;left:50%;top:50%;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5A3A2A,#241612 70%);transform:translate(-50%,-50%)}
+  #s4serif{position:absolute;left:0;right:0;top:1680px;text-align:center;font-size:76px;color:#F3E9D7}
+  /* S5 alive */
+  #s5{background:linear-gradient(180deg,#16263A 0%,#3A3A5E 45%,#B85C6E 78%,#E3A72F 115%)}
+  #s5text{position:absolute;left:60px;right:60px;top:420px;text-align:center}
+  #dead{font-size:150px;color:#9A938A}
+  #aliveWrap{margin-top:40px}
+  #imAlive{font-size:150px;color:#F3E9D7}
+  #alive{font-size:380px;line-height:.95;color:#E3A72F;text-shadow:6px 6px 0 #8A5A12}
+  .firefly{position:absolute;border-radius:50%;background:#FFE9A8;box-shadow:0 0 26px 10px rgba(255,220,130,.85)}
+  #sun{position:absolute;left:390px;bottom:-150px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#FFE9A8,#E3A72F 70%)}
+  .flower{position:absolute;will-change:transform,opacity}
+  #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(29,42,58,.20) 100%)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="40" data-width="1080" data-height="1920" data-fps="12" data-motion-blur="on" data-motion-blur-events="on">
+
+  <!-- S0: kertas sepi + polaroid kosong -->
+  <div class="scene" id="s0">
+    <div class="grain"></div>
+    <svg id="dryFlower" width="170" height="340" viewBox="0 0 170 340">
+      <path d="M85 340 C80 240 78 170 85 110" stroke="#8A7B5C" stroke-width="7" fill="none"/>
+      <g fill="#B7A67F"><ellipse cx="85" cy="70" rx="26" ry="52"/><ellipse cx="48" cy="92" rx="20" ry="40" transform="rotate(-38 48 92)"/><ellipse cx="122" cy="92" rx="20" ry="40" transform="rotate(38 122 92)"/></g>
+      <circle cx="85" cy="96" r="20" fill="#8A7B5C"/>
+    </svg>
+    <div id="polaroid">
+      <div id="polPhoto"><div id="polColor"></div></div>
+      <div id="polCaption" class="script">her?</div>
+    </div>
+    <svg id="route" width="880" height="240" viewBox="0 0 880 240">
+      <path id="routePath" d="M40 190 C 260 60, 480 230, 700 90 S 840 60, 855 40" stroke="#C22E3E" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="2 30"/>
+    </svg>
+    <div id="pin">📍</div>
+    <div id="introText" class="serif">till I found…</div>
+    <div id="herDrop" class="script">her</div>
+  </div>
+
+  <!-- S1: ladang bunga, WITHOUT HER / I'M A MESS -->
+  <div class="scene" id="s1">
+    <div id="flowers1"></div>
+    <div id="s1text">
+      <div class="hero"><span class="word" id="wWithout">WITHOUT</span> <span class="word script" id="wHer1" style="font-size:230px;text-transform:none">her</span></div>
+      <div class="hero"><span class="word" id="wIm">I'M</span> <span class="word" id="wA">A</span></div>
+      <div class="hero" id="mess"><span class="word" id="wMess">MESS</span></div>
+    </div>
+    <svg id="heartBroken" class="shadow" width="500" height="460" viewBox="0 0 500 460">
+      <g id="heartL"><path d="M250 420 C120 320 40 240 40 150 C40 70 100 25 165 25 C215 25 245 60 250 95 L232 160 L262 215 L228 275 L252 340 Z" fill="#C22E3E"/></g>
+      <g id="heartR"><path d="M250 420 C380 320 460 240 460 150 C460 70 400 25 335 25 C285 25 255 60 250 95 L232 160 L262 215 L228 275 L252 340 Z" fill="#E05263"/></g>
+    </svg>
+    <div class="grain"></div>
+  </div>
+
+  <!-- S2: made sense / I'M STRESSED -->
+  <div class="scene" id="s2">
+    <div class="grain"></div>
+    <div id="qmarks"></div>
+    <div id="s2text">
+      <div class="serif" id="senseLine">there was nothing about<br>that love that <span id="senseWord" style="color:#C22E3E">made sense</span></div>
+      <div class="hero" id="stressed"><span class="word" id="wIm2">I'M</span> <span class="word" id="wStressed" style="color:#C22E3E">STRESSED</span></div>
+    </div>
+    <svg id="circleSense" width="560" height="170" viewBox="0 0 560 170">
+      <ellipse id="senseEllipse" cx="280" cy="85" rx="262" ry="70" fill="none" stroke="#C22E3E" stroke-width="10" stroke-linecap="round" transform="rotate(-3 390 115)"/>
+    </svg>
+  </div>
+
+  <!-- S3: dinding retak -> HER -->
+  <div class="scene" id="s3">
+    <div id="flowers3"></div>
+    <div id="wall"></div>
+    <div id="crackGlow"></div>
+    <svg id="crack" style="position:absolute;left:90px;top:330px" width="900" height="1050" viewBox="0 0 900 1050">
+      <path id="crackPath" d="M450 60 L410 220 L480 360 L405 520 L485 680 L420 840 L460 1000 M410 220 L300 300 M480 360 L610 430 M405 520 L280 590 M485 680 L620 740" stroke="#8A6D3B" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div id="s3text">
+      <div class="serif" id="tillFound">till I found</div>
+      <div class="script" id="her2">her</div>
+    </div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- S4: HOLD ME CLOSE / drown in your eyes -->
+  <div class="scene" id="s4">
+    <div id="s4text">
+      <div class="hero"><span class="word" id="wHold">HOLD</span> <span class="word" id="wMe">ME</span></div>
+      <div class="hero"><span class="word" id="closeWord">CLOSE</span></div>
+    </div>
+    <div id="pool">
+      <div class="ripple" id="rip1"></div><div class="ripple" id="rip2"></div><div class="ripple" id="rip3"></div>
+      <div id="iris"></div>
+    </div>
+    <div id="s4serif" class="serif">drown in your eyes</div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- S5: DEAD INSIDE -> I'M ALIVE -->
+  <div class="scene" id="s5">
+    <div id="sun"></div>
+    <div id="flies"></div>
+    <div id="s5text">
+      <div class="hero" id="dead"><span class="word" id="wDead">DEAD</span> <span class="word" id="wInside">INSIDE</span></div>
+      <div id="aliveWrap">
+        <div class="hero" id="imAlive"><span class="word" id="wIm3">I'M</span></div>
+        <div class="script" id="alive">alive</div>
+      </div>
+    </div>
+    <div class="grain"></div>
+  </div>
+
+  <div id="vignette"></div>
+</div>
+
+<script>
+const DUR = 40;
+// deterministic pseudo-random
+let seed = 42; const rnd = () => (seed = (seed*1103515245+12345)%2147483648) / 2147483648;
+function flowerSVG(size, petal, center){
+  let petals='';
+  for(let i=0;i<8;i++) petals += `<ellipse cx="50" cy="24" rx="15" ry="26" fill="${petal}" transform="rotate(${i*45} 50 50)"/>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">${petals}<circle cx="50" cy="50" r="15" fill="${center}"/></svg>`;
+}
+function plantFlowers(id, n, yMin, yMax, colors){
+  const box = document.getElementById(id); const items=[];
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div'); d.className='flower';
+    const size=90+rnd()*150;
+    d.style.left=(rnd()*980-40)+'px'; d.style.top=(yMin+rnd()*(yMax-yMin))+'px';
+    d.innerHTML=flowerSVG(size, colors[i%colors.length], '#E3A72F');
+    box.appendChild(d); items.push(d);
+  }
+  return items;
+}
+const flowers1 = plantFlowers('flowers1', 26, 1080, 1760, ['#E8A7B8','#FFFFFF','#F2C14E','#E05263']);
+const flowers3 = plantFlowers('flowers3', 20, 1320, 1840, ['#F2C14E','#E3A72F','#FFF3D6']);
+const qmarks=[]; const qbox=document.getElementById('qmarks');
+for(let i=0;i<14;i++){
+  const d=document.createElement('div'); d.className='qmark'; d.textContent='?';
+  d.style.left=(40+rnd()*960)+'px'; d.style.top=(90+rnd()*1500)+'px';
+  d.style.fontSize=(60+rnd()*110)+'px'; qbox.appendChild(d); qmarks.push(d);
+}
+const flies=[]; const fbox=document.getElementById('flies');
+for(let i=0;i<34;i++){
+  const d=document.createElement('div'); d.className='firefly';
+  const s=10+rnd()*16; d.style.width=s+'px'; d.style.height=s+'px';
+  d.style.left=(50+rnd()*960)+'px'; d.style.top=(120+rnd()*1500)+'px';
+  fbox.appendChild(d); flies.push(d);
+}
+
+const tl = gsap.timeline({paused:true});
+const E = 'power3.out', EIO = 'power3.inOut', EB = 'back.out(1.9)';
+// kata hero mendarat di beat
+function pop(sel, t, dur=0.42){
+  tl.fromTo(sel, {opacity:0, y:70, scale:0.6, rotation:-4},
+    {opacity:1, y:0, scale:1, rotation:0, duration:dur, ease:EB}, t);
+}
+function writeOn(sel, t, dur){ // reveal kiri->kanan pakai opacity+x (clip tidak didukung seek)
+  tl.fromTo(sel, {opacity:0, x:-46}, {opacity:1, x:0, duration:dur, ease:E}, t);
+}
+// transisi morph: adegan lama zoom tembus (scale naik + fade), adegan baru masuk dari skala besar
+function morphIn(sel, t, z){
+  tl.set(sel, {zIndex:z, visibility:'visible'}, t);
+  tl.fromTo(sel, {opacity:0, scale:1.38, rotation:2.2},
+    {opacity:1, scale:1, rotation:0, duration:0.62, ease:EIO}, t);
+}
+function morphOut(sel, t){
+  tl.to(sel, {scale:1.55, opacity:0, rotation:-2.5, duration:0.62, ease:EIO}, t);
+  tl.set(sel, {visibility:'hidden'}, t+0.63);
+}
+function sway(sel, t0, t1, rot=1.4){
+  const d=2.6, reps=Math.max(0, Math.ceil((t1-t0)/d)-1);
+  tl.fromTo(sel, {rotation:-rot}, {rotation:rot, duration:d, ease:'sine.inOut', yoyo:true, repeat:reps}, t0);
+}
+function bloom(items, t0){
+  items.forEach((el,i)=>{
+    const t=t0+rnd()*1.5;
+    tl.fromTo(el, {opacity:0, scale:0.05, rotation:(rnd()-.5)*40},
+      {opacity:1, scale:1, rotation:(rnd()-.5)*24, duration:0.55, ease:EB}, t);
+    tl.to(el, {rotation:'+=5', duration:1.7, ease:'sine.inOut', yoyo:true,
+      repeat:Math.max(0,Math.ceil((39-t)/1.7)-1)}, t+0.55);
+  });
+}
+
+/* S0 0-7.3 kertas sepi */
+tl.set('#s0', {zIndex:1, visibility:'visible'}, 0);
+['#s1','#s2','#s3','#s4','#s5'].forEach(s=>tl.set(s,{visibility:'hidden',opacity:0},0));
+sway('#polaroid', 0, 7.3, 1.1);
+tl.fromTo('#polaroid', {rotation:-5.5}, {rotation:-4, duration:1.2, ease:E}, 0);
+tl.fromTo('#dryFlower', {rotation:-3, transformOrigin:'50% 100%'}, {rotation:3, duration:2.2, ease:'sine.inOut', yoyo:true, repeat:3}, 0);
+tl.fromTo('#route', {opacity:0, x:-70}, {opacity:1, x:0, duration:3.4, ease:'power2.out'}, 2.6);
+tl.fromTo('#pin', {opacity:0, y:-70, scale:0.6}, {opacity:1, y:0, scale:1, duration:0.5, ease:EB}, 2.45);
+writeOn('#introText', 3.0, 1.6);
+tl.fromTo('#polColor', {opacity:0}, {opacity:0.95, duration:2.0, ease:'power2.in'}, 4.6);
+tl.to('#s0', {scale:1.9, y:210, rotation:-2.5, duration:0.85, ease:EIO}, 5.9); // dive tembus polaroid
+tl.to('#introText', {opacity:0, duration:0.3}, 6.5);
+pop('#herDrop', 6.68, 0.5);
+tl.set('#herDrop', {rotation:-3}, 6.68);
+
+/* S1 6.72-13.9 ladang bunga */
+morphIn('#s1', 6.72, 2); morphOut('#s0', 6.72);
+bloom(flowers1, 6.8);
+pop('#wWithout', 7.55); pop('#wHer1', 8.35, 0.48);
+tl.fromTo('#heartBroken', {opacity:0, y:90, scale:0.85}, {opacity:1, y:0, scale:1, duration:0.6, ease:E}, 8.0);
+pop('#wIm', 9.6); pop('#wA', 10.0);
+tl.fromTo('#wMess', {opacity:0, scale:0.5, rotation:7}, {opacity:1, scale:1, rotation:0, duration:0.55, ease:EB}, 10.45);
+tl.to('#wMess', {rotation:1.4, x:5, duration:0.09, yoyo:true, repeat:9, ease:'sine.inOut'}, 11.05);
+tl.to('#heartL', {x:-48, rotation:-7, transformOrigin:'50% 80%', duration:1.1, ease:EIO}, 10.5);
+tl.to('#heartR', {x:48, rotation:7, transformOrigin:'50% 80%', duration:1.1, ease:EIO}, 10.5);
+sway('#s1text', 7.4, 13.3, 0.7);
+
+/* S2 13.35-20.6 made sense */
+morphIn('#s2', 13.35, 3); morphOut('#s1', 13.35);
+qmarks.forEach(el=>{
+  const t=13.6+rnd()*2.4;
+  tl.fromTo(el, {opacity:0, scale:0.5, rotation:(rnd()-.5)*50},
+    {opacity:0.75, scale:1, rotation:(rnd()-.5)*36, duration:0.5, ease:EB}, t);
+  tl.to(el, {y:-22, duration:1.9, ease:'sine.inOut', yoyo:true, repeat:3}, t+0.5);
+});
+writeOn('#senseLine', 13.9, 1.8);
+tl.fromTo('#circleSense', {opacity:0, scale:0.82, rotation:-5},
+  {opacity:1, scale:1, rotation:0, duration:0.8, ease:E}, 16.6);
+pop('#wIm2', 17.7); pop('#wStressed', 18.15, 0.48);
+sway('#s2text', 14.2, 19.9, 0.6);
+
+/* S3 20.05-27.3 dinding retak */
+morphIn('#s3', 20.05, 4); morphOut('#s2', 20.05);
+tl.fromTo('#crack', {opacity:0, scale:0.94}, {opacity:1, scale:1, duration:1.5, ease:'power2.out'}, 20.7);
+tl.fromTo('#crackGlow', {opacity:0}, {opacity:1, duration:1.6, ease:'power2.in'}, 21.6);
+writeOn('#tillFound', 21.0, 1.4);
+bloom(flowers3, 22.5);
+pop('#her2', 23.4, 0.55); tl.set('#her2', {rotation:-3}, 23.4);
+tl.to('#wall', {opacity:0.1, scale:1.18, duration:1.0, ease:EIO}, 24.6);
+tl.to('#crack', {opacity:0, duration:1.0}, 24.6);
+sway('#s3text', 21.5, 26.6, 0.7);
+
+/* S4 26.75-33.9 kolam mata */
+morphIn('#s4', 26.75, 5); morphOut('#s3', 26.75);
+pop('#wHold', 27.5); pop('#wMe', 28.0); pop('#closeWord', 28.5, 0.5);
+tl.fromTo('#pool', {opacity:0, scale:0.3}, {opacity:1, scale:1, duration:0.7, ease:EB}, 29.2);
+['#rip1','#rip2','#rip3'].forEach((sel,i)=>{
+  tl.fromTo(sel, {width:230, height:230, opacity:0.75},
+    {width:660, height:660, opacity:0, duration:1.67, ease:'power1.out', repeat:2}, 29.4+i*0.55);
+});
+writeOn('#s4serif', 30.2, 1.6);
+sway('#pool', 30.0, 33.2, 1.2);
+
+/* S5 33.35-38.55 alive */
+morphIn('#s5', 33.35, 6); morphOut('#s4', 33.35);
+pop('#wDead', 34.0); pop('#wInside', 34.45);
+flies.forEach(el=>{
+  const t=34.6+rnd()*2.4;
+  tl.fromTo(el, {opacity:0}, {opacity:0.95, duration:0.6, ease:E}, t);
+  tl.to(el, {x:(rnd()-.5)*60, y:(rnd()-.5)*46, opacity:0.45, duration:1.6,
+    ease:'sine.inOut', yoyo:true, repeat:2}, t+0.6);
+});
+tl.fromTo('#sun', {y:280, opacity:0}, {y:0, opacity:1, duration:3.4, ease:'power2.out'}, 34.8);
+tl.to('#dead', {opacity:0.28, y:-38, scale:0.9, duration:0.7, ease:EIO}, 35.9);
+pop('#wIm3', 36.1);
+tl.fromTo('#alive', {opacity:0, scale:0.4, rotation:-7, x:-60},
+  {opacity:1, scale:1, rotation:-3, x:0, duration:0.75, ease:EB}, 36.55);
+
+/* Loop 38.55-40: pull-back tembus polaroid, warna surut, frame akhir = frame awal */
+tl.set('#s0', {zIndex:9, visibility:'visible', opacity:0, scale:1.6, y:180, rotation:-2}, 38.55);
+tl.set('#herDrop', {opacity:0}, 38.55);
+tl.set('#polColor', {opacity:0}, 38.55);
+tl.set('#introText', {opacity:0}, 38.55);
+tl.set('#route', {opacity:0}, 38.55);
+tl.set('#pin', {opacity:0}, 38.55);
+tl.to('#s5', {scale:1.5, opacity:0, rotation:2.5, duration:1.45, ease:EIO}, 38.55);
+tl.to('#s0', {opacity:1, scale:1, y:0, rotation:0, duration:1.45, ease:EIO}, 38.55);
+tl.set('#s5', {visibility:'hidden'}, 40);
+window.__timelines=window.__timelines||{};
+window.__timelines['main']=tl;
+tl.seek(0);
+</script>
+</body>
+</html>
