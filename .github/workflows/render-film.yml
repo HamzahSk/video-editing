@@ -1,0 +1,82 @@
+name: Render Film (Lemo-Opuscar)
+
+on:
+  pull_request:
+    paths:
+      - 'films/**'
+      - '.github/workflows/render-film.yml'
+  workflow_dispatch:
+    inputs:
+      film:
+        description: 'Folder film di dalam films/'
+        required: true
+        default: 'moviro-promo-morph-edit'
+        type: string
+      fps:
+        description: 'Frame rate (12 untuk preview, 30 untuk final)'
+        required: true
+        default: '12'
+        type: choice
+        options:
+          - '12'
+          - '30'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout video-editing
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Setup Lemo-Opuscar library & headless Chromium
+        run: |
+          git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git "$HOME/lemo-opuscar"
+          cd "$HOME/lemo-opuscar"
+          npm ci --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install chromium-headless-shell
+          sudo node node_modules/playwright-core/cli.js install-deps chromium-headless-shell
+
+      - name: Render keyframe stills & check reading time
+        env:
+          LEMO_ANGLE: swiftshader
+        run: |
+          FILM="${{ inputs.film || 'moviro-promo-morph-edit' }}"
+          FILM_DIR="$GITHUB_WORKSPACE/films/$FILM"
+          cd "$HOME/lemo-opuscar"
+          node core/render/still.mjs "$FILM_DIR" 1.0 5.0 8.5 12.5 16.5 20.5 25.0 30.5 --size 1080x1920
+          node core/render/readcheck.mjs "$FILM_DIR" --size 1080x1920 || true
+
+      - name: Render silent video
+        env:
+          LEMO_ANGLE: swiftshader
+        run: |
+          FILM="${{ inputs.film || 'moviro-promo-morph-edit' }}"
+          FPS="${{ inputs.fps || '12' }}"
+          FILM_DIR="$GITHUB_WORKSPACE/films/$FILM"
+          mkdir -p "$FILM_DIR/out"
+          cd "$HOME/lemo-opuscar"
+          node core/render/video.mjs "$FILM_DIR" \
+            --size 1080x1920 \
+            --fps "$FPS" \
+            --workers 3 \
+            --out "$FILM_DIR/out/${FILM}-${FPS}fps.mp4"
+
+      - name: Upload rendered stills and video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.film || 'moviro-promo-morph-edit' }}-${{ inputs.fps || '12' }}fps
+          path: |
+            films/${{ inputs.film || 'moviro-promo-morph-edit' }}/stills/
+            films/${{ inputs.film || 'moviro-promo-morph-edit' }}/out/*.mp4
+          retention-days: 14
