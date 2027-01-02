@@ -1,0 +1,44 @@
+name: her-lyric-render
+on:
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: 'Frame rate (12 test, 30 final)'
+        default: '12'
+  push:
+    branches: [feat/her-lyric]
+    paths: ['films/her-lyric/**', '.github/workflows/her-lyric-render.yml']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: films/her-lyric/package.json}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.cache/puppeteer
+          key: hyperframes-${{ hashFiles('films/her-lyric/package.json') }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install HyperFrames CLI
+        working-directory: films/her-lyric
+        run: npm install --no-audit --no-fund
+      - name: Check composition
+        working-directory: films/her-lyric
+        run: npx hyperframes check --json || true
+      - name: Render silent
+        working-directory: films/her-lyric
+        run: |
+          FPS="${{ github.event.inputs.fps || '12' }}"
+          mkdir -p out
+          npx hyperframes render . -f "$FPS" -q draft -o "out/her-lyric-silent-${FPS}fps.mp4"
+          ffmpeg -y -v error -i "out/her-lyric-silent-${FPS}fps.mp4" -vf "fps=2,scale=270:480,tile=8x10" -frames:v 1 out/contact.jpg
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 "out/her-lyric-silent-${FPS}fps.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: her-lyric-render
+          path: |
+            films/her-lyric/out/her-lyric-silent-*.mp4
+            films/her-lyric/out/contact.jpg
